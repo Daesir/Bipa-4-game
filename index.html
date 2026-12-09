@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Pasar Banyumas BIPA 4</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&family=Pixelify+Sans:wght@500;700&display=swap">
+<style>
+/* layout: satu kolom, empat tahap berurutan; tahap menawar berupa lapak bergambar */
+:root{--bg:#eef4e6;--card:#fff;--ink:#23301f;--muted:#5d6b55;--daun:#2f6b3c;--bata:#b5442c;--kunyit:#f2b632;--kayu:#8a5a34;--line:#cfdbc2;
+--head:'Baloo 2',system-ui,sans-serif;--body:'Nunito',system-ui,sans-serif}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--body)}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--head);line-height:1.2;margin:0 0 8px;text-wrap:balance}
+h1{font-size:2rem;color:var(--daun)} h2{font-size:1.4rem} h3{font-size:1.1rem;margin-top:18px}
+p{margin:6px 0}.muted{color:var(--muted);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:14px;min-width:0}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+button{font:600 .95rem var(--body);color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--daun)}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--kunyit);outline-offset:2px}
+button[aria-pressed=true]{background:var(--daun);border-color:var(--daun);color:#fff}
+.utama{background:var(--bata);border-color:var(--bata);color:#fff}
+nav button{padding:8px 4px;font-size:.85rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.kata{min-height:104px;text-align:left}.kata b{font:800 1.1rem var(--head);display:block}.kata span{font-weight:400;font-size:.88rem}
+input,textarea{font:inherit;width:100%;box-sizing:border-box;padding:9px 11px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+label{font-weight:800;font-size:.92rem;display:block;margin-top:12px}
+.soal{margin-top:14px}.ok{color:var(--daun);font-weight:800}.no{color:var(--bata);font-weight:800}
+/* lapak pixel */
+.panggung{position:relative;overflow:hidden;background:#2b2118;border:4px solid #2b2118;border-radius:6px;margin-top:12px}
+.panggung canvas{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:pan-y}
+.dialog{background:#fff3d6;border:4px solid #8a5a34;outline:2px solid #2b2118;outline-offset:-7px;margin:0;padding:12px 16px;min-height:76px;font:500 1.05rem/1.45 'Pixelify Sans',monospace;color:#2b2118}
+.dialog b{display:block;color:#b5442c;font-weight:700}
+.kamu{font:500 .95rem/1.4 'Pixelify Sans',monospace;background:#2b2118;color:#fff;padding:6px 12px;min-height:1.4em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.meja{background:#5c3a22;color:#fff;text-align:center;padding:6px 10px;font:500 .9rem 'Pixelify Sans',monospace}
+.status{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;margin-top:10px;font-weight:800}
+.hati{color:var(--bata);letter-spacing:3px;font-size:1.2rem}
+.catatan{background:#fff6dc;border:1px solid var(--kunyit);border-radius:10px;padding:10px 12px;margin-top:10px}
+.kalimat{background:var(--bg);border-radius:10px;padding:10px 12px;margin-top:12px;font-weight:800}
+pre{white-space:pre-wrap;background:var(--bg);padding:12px;border-radius:10px;font:.9rem/1.5 var(--body);overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+<h1>Belanja di Pasar Banyumas</h1>
+<p class="muted">Lembar Kerja Mahasiswa BIPA 4 (Madya), Unit 1 Gaya Hidup. Program Studi Pendidikan Bahasa Indonesia, Unsoed.</p>
+<div class="card">
+<p><b>Tujuan belajar:</b> kamu bisa menyapa penjual, menawar dengan santun sampai sepakat, dan menyampaikan pendapat beserta alasannya.</p>
+<label for="nama">Nama</label><input id="nama" autocomplete="off">
+<label for="negara">Asal negara</label><input id="negara" autocomplete="off">
+</div>
+<nav id="nav"></nav>
+
+<section class="card" data-t="0">
+<h2>Kosakata</h2>
+<p>Tekan kartu untuk melihat artinya dan mendengar bunyinya.</p>
+<div class="grid" id="kartu"></div>
+<h3>Cek pemahaman</h3>
+<div id="kuis"></div>
+<div class="row"><button class="utama" data-go="1">Lanjut ke pasar</button></div>
+</section>
+
+<section class="card" data-t="1" hidden>
+<h2>Tawar-menawar</h2>
+<div class="row"><button id="mBeli" aria-pressed="true">Saya pembeli</button><button id="mJual" aria-pressed="false">Saya penjual</button></div>
+
+<div id="beli">
+<p>Uang kamu <b id="uang"></b>. Belanjalah di minimal dua lapak. Harga di game ini hanya contoh.</p>
+<div class="row" id="lapak"></div>
+<div class="panggung" id="panggung">
+<div class="meja" id="meja"></div>
+<div id="orang"></div>
+<div class="kamu" id="kamu">Giliranmu bicara.</div>
+<div class="dialog" aria-hidden="true"><b></b><span></span></div>
+<div class="sr" id="balon" aria-live="polite"></div>
+</div>
+<div class="status"><span>Harga penjual: <span id="harga"></span></span><span>Kesabaran: <span class="hati" id="hati"></span></span></div>
+<div class="catatan" id="tips" aria-live="polite">Perhatikan umur penjual sebelum memilih sapaan.</div>
+<div id="kontrol">
+<label>1. Pilih sapaan</label><div class="row" id="sapa"></div>
+<label>2. Pilih ungkapan</label><div class="row" id="ungkap"></div>
+<label for="tawar">3. Harga tawaranmu (rupiah)</label>
+<input id="tawar" type="number" step="1000" min="0" inputmode="numeric">
+<div class="kalimat" id="kalimat"></div>
+<div class="row"><button class="utama" id="ucap">Ucapkan</button><button id="puji">Puji dagangannya</button><button id="maaf">Minta maaf</button><button id="setuju">Setuju dengan harga penjual</button></div>
+</div>
+<div class="row"><button id="ulang">Ulangi lapak ini</button><button data-go="2">Lanjut berpendapat</button></div>
+</div>
+
+<div id="jual" hidden>
+<p>Sekarang kamu penjual nopia. Pilih jawaban yang paling santun.</p>
+<div class="panggung" id="panggung2"><div class="meja">Pembeli datang ke lapakmu</div><div id="orang2"></div><div class="dialog" aria-hidden="true"><b></b><span></span></div><div class="sr" id="balon2" aria-live="polite"></div></div>
+<div class="row" id="opsi"></div>
+<div class="catatan" id="tips2" aria-live="polite">Pembeli juga bisa tersinggung kalau jawabanmu kasar.</div>
+</div>
+</section>
+
+<section class="card" data-t="2" hidden>
+<h2>Pendapatmu</h2>
+<p><b>"Pasar tradisional lebih baik daripada swalayan."</b></p>
+<div class="row"><button class="sikap" aria-pressed="false">Setuju</button><button class="sikap" aria-pressed="false">Kurang setuju</button></div>
+<p class="muted">Contoh: Saya setuju sebab di pasar kita bisa menawar. Meskipun tempatnya ramai, saya merasa lebih akrab. Namun, swalayan lebih nyaman saat hujan.</p>
+<label for="opini">Tulis 3 sampai 5 kalimat. Pakai kata sebab, meskipun, dan namun.</label>
+<textarea id="opini" rows="6"></textarea>
+<p id="cek" aria-live="polite"></p>
+<label for="tanggap">Tanggapi pendapat satu temanmu dengan santun</label>
+<textarea id="tanggap" rows="3" placeholder="Menurut saya pendapatmu menarik, namun ..."></textarea>
+<div class="row"><button class="utama" data-go="3">Lanjut ke hasil</button></div>
+</section>
+
+<section class="card" data-t="3" hidden>
+<h2>Hasil belajar</h2>
+<label for="r1">Ungkapan apa yang paling berguna untukmu? Mengapa?</label><textarea id="r1" rows="2"></textarea>
+<label for="r2">Bagaimana cara menawar di negaramu?</label><textarea id="r2" rows="2"></textarea>
+<h3>Rekap untuk pengajar</h3>
+<pre id="rekap"></pre>
+<div class="row"><button class="utama" id="salin">Salin rekap</button></div>
+<p class="muted" id="info">Salin rekap ini lalu kirim ke pengajar.</p>
+<h3>Tugas rumah</h3>
+<p>Tanyakan harga satu barang di pasar atau toko. Ceritakan hasilnya pada pertemuan berikutnya.</p>
+</section>
+
+<p class="muted">Disusun oleh Bagus Windu Aji, Aziz Syaifulloh, Nolan, Sera Sri Wulan Pertiwi, dan Blndina Wabiser.</p>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const rp=n=>'Rp'+n.toLocaleString('id-ID');
+const el=(tag,teks,fn,cls)=>{const e=document.createElement(tag);e.textContent=teks;if(fn)e.onclick=fn;if(cls)e.className=cls;return e};
+function suara(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='id-ID';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+/* tahap */
+['Kosakata','Menawar','Pendapat','Hasil'].forEach((n,i)=>$('#nav').append(el('button',(i+1)+'. '+n,()=>buka(i))));
+function buka(i){$$('section').forEach(s=>s.hidden=+s.dataset.t!==i);$$('#nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));if(i===3)rekap()}
+$$('[data-go]').forEach(b=>b.onclick=()=>{buka(+b.dataset.go);$('#nav').scrollIntoView()});
+
+/* kosakata */
+[['nopia','kue khas Banyumas yang dipanggang di tungku tanah liat'],['mino','nopia berukuran kecil'],['tawar-menawar','penjual dan pembeli mencari harga yang disepakati'],['uang kembalian','sisa uang yang diterima pembeli'],['Berapa harganya?','cara menanyakan harga'],['Boleh kurang?','cara santun meminta potongan harga'],['Ibu / Bapak','sapaan untuk orang yang lebih tua atau dihormati'],['Mbak / Mas','sapaan untuk yang sebaya atau lebih muda'],['sebab','menunjukkan alasan'],['meskipun','menunjukkan pertentangan'],['namun','menunjukkan sisi lain']].forEach(([k,a])=>{
+ const b=el('button','',null,'kata'),j=el('b',k),s=el('span','Lihat arti');b.append(j,s);
+ b.onclick=()=>{s.textContent=a;suara(k.replace('/','atau'))};$('#kartu').append(b)});
+
+let skorKuis={};
+const soal=[['Penjualnya seorang ibu berusia 60 tahun. Sapaan yang tepat adalah ...',['Kamu','Ibu','Mbak'],1],['Saya suka belanja di pasar ... harganya bisa ditawar.',['sebab','namun','meskipun'],0],['... pasar itu ramai, saya tetap senang ke sana.',['Sebab','Meskipun','Namun'],1],['Kue nopia yang kecil disebut ...',['mino','kembalian','tawar'],0]];
+soal.forEach(([t,o,k],i)=>{const d=el('div','',null,'soal'),r=el('div','',null,'row'),f=el('p','');d.append(el('p',(i+1)+'. '+t),r,f);
+ o.forEach((x,j)=>r.append(el('button',x,e=>{if(!(i in skorKuis))skorKuis[i]=j===k;[...r.children].forEach(b=>b.setAttribute('aria-pressed',b===e.target));f.textContent=j===k?'Benar.':'Belum tepat, coba lagi.';f.className=j===k?'ok':'no'})));
+ $('#kuis').append(d)});
+
+/* panggung pixel 2.5D */
+const W=192,H=132, diam=matchMedia('(prefers-reduced-motion: reduce)').matches, scene={};
+function tampil(panggung,orang,org,mood){
+ let sc=scene[orang];
+ if(!sc){const c=document.createElement('canvas');c.width=W;c.height=H;c.setAttribute('role','img');$(orang).append(c);
+  sc=scene[orang]={c,x:c.getContext('2d'),px:0,tx:0,bicara:0,koin:[]};
+  c.onpointermove=e=>{const r=c.getBoundingClientRect();sc.tx=((e.clientX-r.left)/r.width-.5)*2};c.onpointerleave=()=>sc.tx=0}
+ if(mood==='deal')sc.koin=Array.from({length:22},()=>({x:Math.random()*W,y:-Math.random()*70,v:35+Math.random()*30}));else sc.koin=[];
+ sc.org=org;sc.mood=mood;sc.mulai=performance.now();sc.c.setAttribute('aria-label',org.nama+' terlihat '+mood)}
+['','2'].forEach(n=>{const sumber=$('#balon'+n),kotak=$('#panggung'+n+' .dialog');let timer;
+ new MutationObserver(()=>{const t=sumber.textContent,sc=scene['#orang'+n];clearInterval(timer);if(!sc)return;
+  kotak.firstChild.textContent=sc.org.nama;const out=kotak.lastChild;let i=diam?t.length:0;out.textContent=t.slice(0,i);
+  sc.bicara=performance.now()+t.length*32+200;
+  timer=setInterval(()=>{out.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(timer)},32)
+ }).observe(sumber,{childList:true})});
+
+const O='#2b1c16';
+function kotak(x,a,b,w,h,c){x.fillStyle=c;x.fillRect(Math.round(a),Math.round(b),w,h)}
+/* balok bergaris tepi dengan sisi terang dan gelap supaya bervolume */
+function blok(x,a,b,w,h,c,gelap,terang){kotak(x,a+1,b-1,w-2,h+2,O);kotak(x,a-1,b+1,w+2,h-2,O);kotak(x,a,b,w,h,c);
+ if(gelap)kotak(x,a+w-Math.ceil(w/5),b,Math.ceil(w/5),h,gelap);if(terang)kotak(x,a+1,b+1,2,h-3,terang)}
+function trapesium(x,atas,bawah,a1,w1,a2,w2,c){for(let y=atas;y<bawah;y++){const t=(y-atas)/(bawah-atas);kotak(x,a1+(a2-a1)*t,y,Math.round(w1+(w2-w1)*t),1,c)}}
+
+function latar(x,t,p){
+ [['#8fc7dd',0],['#a9d6e4',14],['#c9e6e6',28],['#e8f1dc',40]].forEach(([c,y])=>kotak(x,0,y,W,16,c));
+ for(let i=0;i<34;i++)kotak(x,96-i*2.2+p*1,18+i,Math.round(i*4.4),1,i<5?'#8d9bb0':'#6f8798'); /* Gunung Slamet */
+ for(let i=0;i<3;i++){const a=((t/260+i*80)%240)-30;kotak(x,a,8+i*7,18,3,'#fff');kotak(x,a+4,6+i*7,9,2,'#fff')}
+ [[-6,'#b5442c'],[56,'#2f6b3c'],[132,'#2d5f8a']].forEach(([a,c],i)=>{a+=p*2;kotak(x,a+4,52,3,24,'#5c3a22');kotak(x,a+55,52,3,24,'#5c3a22');kotak(x,a+4,60,54,20,'#7d5636');
+  for(let j=0;j<8;j++){kotak(x,a+j*8,44,8,9,j%2?'#efe2c4':c);kotak(x,a+j*8+1,53,6,2,j%2?'#efe2c4':c)}
+  for(let j=0;j<6;j++)kotak(x,a+8+j*8,66+(j%2),5,5,['#d98a2b','#7fa83e','#c2503a'][(i+j)%3])});
+ [[0,'#4d4a63',1],[110,'#6a4a45',-1]].forEach(([m,c,arah],i)=>{const a=((arah*t/(70+i*30)+m)%230+230)%230-20,langkah=Math.floor(t/220+i)%2;
+  kotak(x,a+1,58,7,7,c);kotak(x,a,65,9,12,c);kotak(x,a+1+langkah,77,2,6,c);kotak(x,a+6-langkah,77,2,6,c)});
+ kotak(x,0,80,W,H-80,'#b89a74');
+ for(let y=82,g=3;y<H;y+=g,g+=2)kotak(x,0,y,W,1,'#a2845f');
+ for(let i=-6;i<=6;i++)for(let y=80;y<H;y+=2)kotak(x,96+i*(12+(y-80)*.7)+p*3,y,1,1,'#a2845f');
+}
+
+function orangDepan(x,org,mood,t,bicara,p){
+ const sejak=t-scene.s, kulit=mood==='kesal'||mood==='ngambek'?'#d98a6a':'#e0a97c', bayang=mood==='kesal'||mood==='ngambek'?'#b8664c':'#bd8256';
+ let dx=p*4,dy=diam?0:Math.floor(t/600)%2;
+ if(!diam){if((mood==='deal'||mood==='senang')&&sejak<1500)dy=-Math.round(Math.abs(Math.sin(sejak/160))*6);
+  if(mood==='kesal'&&sejak<1400)dx+=Math.floor(sejak/70)%2?3:-3;
+  if(mood==='kaget'&&sejak<500)dy=-Math.round(Math.sin(sejak/500*Math.PI)*8)}
+ const cx=96+Math.round(dx), y=Math.round(dy), toleh=mood==='ngambek'?7:0, baju=org.baju;
+ const gelap='rgba(0,0,0,.28)', terang='rgba(255,255,255,.22)';
+ if(org.jenis==='ibu')blok(x,cx-18,27+y,36,43,org.warna,gelap,terang);
+ blok(x,cx-20,66+y,40,32,baju,gelap,terang);
+ if(org.jenis==='pak')for(let i=0;i<18;i++)kotak(x,cx-16+(i*7)%31,70+y+(i*5)%24,2,2,'#e3b45a');
+ kotak(x,cx-5,62+y,10,8,bayang);
+ /* tangan */
+ const angkat=mood==='kaget'||mood==='deal';
+ if(mood==='kesal'||mood==='ngambek'){blok(x,cx-21,76+y,42,8,baju,gelap);kotak(x,cx-21,77+y,6,6,kulit);kotak(x,cx+15,77+y,6,6,kulit)}
+ else [-1,1].forEach(s=>{const g=angkat?-20:(bicara&&s>0?-10-(Math.floor(t/260)%2)*4:0);const a=cx+s*24-4;
+  blok(x,a,70+y+g*.5,8,18,baju,gelap);blok(x,a+1,86+y+g,6,7,kulit,bayang)});
+ /* kepala */
+ blok(x,cx-14,32+y,28,31,kulit,bayang,terang);
+ if(org.jenis==='ibu'){blok(x,cx-16,27+y,32,9,org.warna,gelap,terang);kotak(x,cx-16,34+y,3,24,org.warna);kotak(x,cx+13,34+y,3,24,org.warna)}
+ if(org.jenis==='pak'){blok(x,cx-15,26+y,30,10,'#1f1c22',gelap,terang);kotak(x,cx-14,36+y,3,9,'#9a958f');kotak(x,cx+11,36+y,3,9,'#9a958f')}
+ if(org.jenis==='mas'){blok(x,cx-15,27+y,30,9,'#2b1d14',gelap,terang);kotak(x,cx-15,35+y,5,10,'#2b1d14');kotak(x,cx-4+toleh,36+y,13,3,'#2b1d14')}
+ /* wajah */
+ const kedip=t%3200<130, mx=cx+toleh;
+ [-7,7].forEach(s=>{const a=mx+s-2;
+  if(kedip||mood==='deal'){kotak(x,a,46+y,4,1,O);if(mood==='deal'){kotak(x,a-1,47+y,1,1,O);kotak(x,a+4,47+y,1,1,O)}}
+  else{kotak(x,a,mood==='kaget'?42+y:44+y,4,mood==='kaget'?7:5,'#fff');kotak(x,a+1+(mood==='ngambek'?1:0),45+y,2,3,O)}
+  const miring=mood==='kesal'||mood==='ngambek'?1:0, naik=mood==='kaget'?-3:0;
+  for(let i=0;i<5;i++)kotak(x,a-.5+i,40+y+naik+(miring?(s<0?i>>1:(4-i)>>1):0),1,2,O)});
+ kotak(x,mx-1,49+y,2,4,bayang);
+ if(mood==='senang'||mood==='deal'){kotak(x,mx-11,51+y,4,2,'#d9755f');kotak(x,mx+7,51+y,4,2,'#d9755f')}
+ if(org.tua){kotak(x,mx-9,53+y,2,1,bayang);kotak(x,mx+7,53+y,2,1,bayang)}
+ if(org.jenis==='pak')kotak(x,mx-7,54+y,14,2,'#6d665f');
+ const merah='#6b2418';
+ if(bicara){const f=[1,4,2,5,0,3][Math.floor(t/95)%6];kotak(x,mx-4,56+y,8,1+f,merah);if(f>2)kotak(x,mx-3,56+y,6,1,'#fff')}
+ else if(mood==='deal'){kotak(x,mx-6,55+y,12,5,merah);kotak(x,mx-5,55+y,10,2,'#fff')}
+ else if(mood==='senang'){kotak(x,mx-4,58+y,8,2,merah);kotak(x,mx-6,56+y,2,2,merah);kotak(x,mx+4,56+y,2,2,merah)}
+ else if(mood==='kaget')blok(x,mx-3,55+y,6,6,merah);
+ else if(mood==='kesal'||mood==='ngambek'){kotak(x,mx-4,56+y,8,2,merah);kotak(x,mx-6,58+y,2,2,merah);kotak(x,mx+4,58+y,2,2,merah)}
+ else kotak(x,mx-4,57+y,8,2,merah);
+ /* efek */
+ if(mood==='kesal'||mood==='ngambek')[-24,24].forEach(s=>{for(let i=0;i<3;i++){const n=(t/14+i*14)%34,r=3+(n>>3);kotak(x,cx+s+(s>0?n/5:-n/5),36-n,r,r,'#f1eee8')}});
+ if(mood==='kaget'){[22,30].forEach(a=>{blok(x,cx+a,18+y,4,12,'#e0402a');blok(x,cx+a,33+y,4,4,'#e0402a')});const n=(t/40)%16;blok(x,cx+17,40+y+n,3,5,'#6cc4ee')}
+}
+
+function meja(x,org,p){
+ const d=Math.round(p*5);
+ trapesium(x,89,105,34+d,124,22+d,148,'#b57d4c');
+ for(let i=1;i<6;i++)for(let y=89;y<105;y++){const k=(y-89)/16;kotak(x,34+d-12*k+i*(124+24*k)/6,y,1,1,'#8f5f38')}
+ kotak(x,22+d,105,148,3,'#d49a64');kotak(x,24+d,108,144,24,'#7a4d2c');
+ for(let a=24;a<168;a+=24)kotak(x,a+d,108,2,24,'#5c3822');
+ [[40,95],[126,95]].forEach(([a,b],n)=>{a+=d;
+  if(org.jenis==='pak'){['#6e3b22','#234a63','#7a2f3d'].forEach((c,i)=>{blok(x,a+(i%2)*3,b+3-i*5,26,5,c);for(let j=2;j<24;j+=5)kotak(x,a+(i%2)*3+j,b+4-i*5,2,2,'#e3b45a')})}
+  else{blok(x,a-2,b+3,30,7,'#c29343','#9a712e');for(let j=0;j<30;j+=4)kotak(x,a-2+j,b+4,1,5,'#9a712e');
+   const r=org.jenis==='mas'?5:8;
+   for(let baris=0;baris<2;baris++)for(let i=0;i<Math.floor(27/(r+1))-baris;i++){const u=a+i*(r+1)+baris*4,v=b+3-r-baris*(r-2);blok(x,u,v,r,r-1,'#e8cf93','#c9a763','#fbeec6')}}});
+}
+
+function atap(x,p,t){
+ const d=Math.round(p*8);
+ [8,180].forEach(a=>blok(x,a+d,10,5,122,'#6b4326','#4c2f1b','#8f5f38'));
+ kotak(x,-12,0,216,10,'#8d3423');
+ for(let i=-1;i<13;i++){const a=i*17+d, c=i%2?'#efe2c4':'#b5442c', a2=diam?0:Math.round(Math.sin(t/500+i));kotak(x,a,4,17,10,c);kotak(x,a+2,14,13,2+a2,c);kotak(x,a+5,16+a2,7,2,c)}
+ const g=diam?0:Math.round(Math.sin(t/700)*2);kotak(x,160+d,16,1,9,O);blok(x,156+d+g,25,9,10,'#ffd45e','#d99a1c','#fff0b0');
+}
+
+function punggung(x,penjual,t,p){ /* tokoh pemain, tampak dari belakang */
+ const d=Math.round(p*12)+4, y=diam?0:Math.floor(t/750)%2;
+ blok(x,d-2,112+y,38,24,penjual?'#2f6b3c':'#37506b','rgba(0,0,0,.3)','rgba(255,255,255,.2)');
+ blok(x,d+5,90+y,24,23,'#31211a','#1e130e','#51382b');kotak(x,d+13,112+y,8,3,'#bd8256');
+ if(!penjual){blok(x,d+22,117+y,15,15,'#c9a25c','#9a7636');kotak(x,d+25,113+y,9,2,'#5c3822')}
+}
+
+function putar(t){
+ for(const [id,sc] of Object.entries(scene)){
+  if(!sc.c.offsetParent)continue;
+  const x=sc.x, bicara=!diam&&t<sc.bicara, dt=Math.min(.05,(t-(sc.t||t))/1000);sc.t=t;
+  sc.px+=((diam?0:sc.tx)-sc.px)*.08;scene.s=sc.mulai;
+  latar(x,diam?0:t,-sc.px);orangDepan(x,sc.org,sc.mood,t,bicara,-sc.px*.4);meja(x,id==='#orang'?sc.org:toko[0],-sc.px*.5);atap(x,-sc.px,t);punggung(x,id==='#orang2',t,-sc.px);
+  sc.koin.forEach(k=>{k.y+=k.v*dt;if(k.y<H){const w=[6,4,2,4][Math.floor(t/110+k.x)%4];blok(x,k.x-w/2,k.y,w,6,'#ffd23f','#d49a10')}});
+ }
+ requestAnimationFrame(putar);
+}
+Object.defineProperty(scene,'s',{writable:true,enumerable:false,value:0});
+requestAnimationFrame(putar);
+
+/* mode pembeli */
+const toko=[
+ {nama:'Bu Siti',info:'penjual nopia, 55 tahun',jenis:'ibu',tua:1,warna:'#2f6b3c',baju:'#b5442c',barang:'nopia satu bungkus',harga:30000,min:23000,sapa:'Bu'},
+ {nama:'Mas Bayu',info:'penjual mino, 20 tahun',jenis:'mas',tua:0,warna:'',baju:'#2d5f8a',barang:'mino satu kotak',harga:25000,min:19000,sapa:'Mas'},
+ {nama:'Pak Darto',info:'penjual batik Banyumasan, 60 tahun',jenis:'pak',tua:1,warna:'',baju:'#6a4a8c',barang:'selembar kain batik',harga:90000,min:68000,sapa:'Pak'}];
+const AWAL=150000;
+let uang=AWAL, aktif=0, S, beliList={}, salahSantun=0, pilihSapa='', pilihUngkap=0;
+const ungkap=[['Boleh kurang? Bagaimana kalau',1],['Maaf, apakah bisa',1],['Mahal banget! Kasih saja',0],['Cepat, saya mau bayar',0]];
+['Bu','Pak','Mbak','Mas','Hei, kamu'].forEach(s=>$('#sapa').append(el('button',s,()=>{pilihSapa=s;susun()})));
+ungkap.forEach((u,i)=>$('#ungkap').append(el('button',u[0]+' ...',()=>{pilihUngkap=i;susun()})));
+toko.forEach((t,i)=>$('#lapak').append(el('button',t.nama,()=>mulai(i))));
+function kalimat(){const n=+$('#tawar').value, h=n?rp(n):'(harga)';const s=pilihSapa||'(sapaan)';
+ return [`Boleh kurang, ${s}? Bagaimana kalau ${h}?`,`Maaf, ${s}, apakah bisa ${h}?`,`${s}, mahal banget! Kasih saja ${h}!`,`${s}, cepat! Saya mau bayar ${h}!`][pilihUngkap]}
+function susun(){$('#kalimat').textContent='Kalimatmu: '+kalimat();
+ $$('#sapa button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===pilihSapa));
+ $$('#ungkap button').forEach((b,i)=>b.setAttribute('aria-pressed',i===pilihUngkap))}
+$('#tawar').oninput=susun;
+function mulai(i){aktif=i;$('#kamu').textContent='Giliranmu bicara.';const t=toko[i];S={harga:t.harga,min:t.min,sabar:3,puji:0,maaf:0,selesai:!!beliList[i]};pilihSapa='';pilihUngkap=0;$('#tawar').value='';susun();
+ $('#meja').textContent=`${t.nama}, ${t.info}. Jualan: ${t.barang}`;
+ $('#tips').textContent=S.selesai?'Kamu sudah belanja di sini. Coba lapak lain.':'Perhatikan umur penjual sebelum memilih sapaan.';
+ reaksi(S.selesai?'senang':'netral',S.selesai?'Terima kasih sudah belanja!':`Mangga, mampir! ${t.barang[0].toUpperCase()+t.barang.slice(1)} harganya ${rp(t.harga)}.`);
+ $$('#lapak button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
+function reaksi(mood,teks,tips){const t=toko[aktif];tampil('#panggung','#orang',t,mood);$('#balon').textContent=teks;if(tips)$('#tips').textContent=tips;
+ $('#harga').textContent=rp(beliList[aktif]||S.harga);$('#hati').textContent='♥'.repeat(S.sabar)+'♡'.repeat(3-S.sabar);$('#uang').textContent=rp(uang);$('#kontrol').hidden=S.selesai}
+function kurangi(n,mood,teks,tips){S.sabar=Math.max(0,S.sabar-n);
+ if(!S.sabar){S.selesai=true;return reaksi('ngambek','Sudah, tidak jadi saya jual. Silakan cari di tempat lain.',tips+' Penjual ngambek. Tekan "Ulangi lapak ini".')}
+ reaksi(mood,teks,tips)}
+function sepakat(h){const t=toko[aktif];
+ if(h>uang)return reaksi('netral','Uangnya kurang, ya?','Uangmu tidak cukup. Tawar lagi dengan santun atau pilih lapak lain.');
+ uang-=h;beliList[aktif]=h;S.selesai=true;
+ reaksi('deal',`Baik, ${rp(h)}, deal! Ini barangnya. Matur nuwun.`,h<t.harga?`Berhasil. Kamu hemat ${rp(t.harga-h)}.`:'Kamu membeli dengan harga awal. Lain kali coba tawar dulu.')}
+$('#ucap').onclick=()=>{const t=toko[aktif],n=+$('#tawar').value;
+ if(!pilihSapa||!(n>0))return $('#tips').textContent='Pilih sapaan dan isi harga tawaran dulu.';
+ suara(kalimat());$('#kamu').textContent='Kamu: '+kalimat();
+ if(pilihSapa==='Hei, kamu'){salahSantun++;return kurangi(1,'kesal','Lho, kok manggilnya begitu? Yang sopan, dong.','Kata "kamu" dihindari saat menawar. Pakai Bu, Pak, Mbak, atau Mas.')}
+ if(!ungkap[pilihUngkap][1]){salahSantun++;return kurangi(1,'kesal','Kalau tidak mau, ya sudah. Ngomongnya jangan kasar.','Nada memaksa membuat penjual tersinggung. Coba "Boleh kurang?".')}
+ if(pilihSapa!==t.sapa)return reaksi('netral',`Hehe, saya dipanggil "${pilihSapa}"?`,t.tua?`${t.nama} lebih tua. Sapaan yang pas adalah "${t.sapa}".`:`${t.nama} masih muda. Sapaan yang pas adalah "${t.sapa}".`);
+ if(n<t.harga*.35)return kurangi(2,'kaget',`Waduh! ${rp(n)}? Modalnya saja tidak sampai!`,'Tawaranmu terlalu rendah sekali. Mulailah sekitar 60 sampai 80 persen dari harga awal.');
+ if(n<t.harga*.6)return kurangi(1,'kaget',`Aduh, ${rp(n)} belum bisa. Terlalu murah itu.`,'Tawaran terlalu rendah. Naikkan sedikit.');
+ if(n>=S.harga)return sepakat(S.harga);
+ if(n>=S.min&&S.harga-n<=t.harga*.12)return sepakat(n);
+ const baru=Math.max(S.min,Math.ceil((S.harga+Math.max(n,S.min))/2000)*1000);
+ if(baru>=S.harga)return kurangi(1,'netral',`Sudah mentok, ${rp(S.harga)} saja.`,'Ini harga paling rendah. Setujui atau naikkan tawaranmu.');
+ S.harga=baru;reaksi('senang',`Belum bisa segitu. Kalau ${rp(baru)}, bagaimana?`,'Tawaranmu santun dan penjual mau menurunkan harga. Lanjutkan.')};
+$('#puji').onclick=()=>{if(S.puji)return $('#tips').textContent='Cukup sekali memujinya, nanti terdengar dibuat-buat.';S.puji=1;S.min-=Math.round(toko[aktif].harga*.05/1000)*1000;
+ reaksi('senang','Wah, terima kasih! Ini memang buatan sendiri.','Memuji dagangan membuat penjual lebih terbuka memberi potongan.')};
+$('#maaf').onclick=()=>{if(S.sabar===3||S.maaf)return $('#tips').textContent=S.maaf?'Kamu sudah minta maaf. Sekarang jaga ucapanmu.':'Belum ada yang perlu dimaafkan.';S.maaf=1;S.sabar++;
+ reaksi('netral','Iya, tidak apa-apa. Mau ambil berapa?','Minta maaf membuat suasana akrab lagi.')};
+$('#setuju').onclick=()=>sepakat(S.harga);
+$('#ulang').onclick=()=>{if(beliList[aktif]){uang+=beliList[aktif];delete beliList[aktif]}mulai(aktif)};
+
+/* mode penjual */
+const pembeli={nama:'Pembeli',jenis:'mas',tua:0,warna:'',baju:'#c47a12'};
+const babak=[
+ ['Permisi, Bu atau Pak. Nopianya berapa harganya?',[['Tiga puluh ribu, Mas. Silakan dilihat dulu.',1],['Baca saja sendiri.',0]]],
+ ['Boleh kurang? Dua puluh lima ribu, ya?',[['Belum bisa, Mas. Dua puluh delapan ribu, bagaimana?',1],['Kalau tidak punya uang, jangan beli!',0]]],
+ ['Dua puluh tujuh ribu, ya, sebab saya mau beli dua bungkus.',[['Baik, Mas, karena beli dua. Terima kasih.',1],['Ah, cerewet sekali kamu.',0]]]];
+let ke=0,skorJual=0;
+function babakBaru(){if(ke>=babak.length){$('#balon2').textContent='Terima kasih, lain kali saya mampir lagi.';tampil('#panggung2','#orang2',pembeli,skorJual>1?'deal':'netral');
+  $('#tips2').textContent=`Selesai. ${skorJual} dari ${babak.length} jawabanmu santun pada percobaan pertama.`;$('#opsi').replaceChildren(el('button','Main lagi',()=>{ke=0;skorJual=0;babakBaru()}));return}
+ const [t,o]=babak[ke];$('#balon2').textContent=t;tampil('#panggung2','#orang2',pembeli,'netral');let salah=false;
+ $('#opsi').replaceChildren(...(ke%2?[...o].reverse():o).map(([x,ok])=>el('button',x,()=>{
+  if(!ok){salah=true;tampil('#panggung2','#orang2',pembeli,'kesal');$('#balon2').textContent='Kok begitu? Saya pindah lapak saja, nih.';$('#tips2').textContent='Jawaban kasar membuat pembeli pergi. Pilih yang lebih santun.';return}
+  if(!salah)skorJual++;tampil('#panggung2','#orang2',pembeli,'senang');$('#balon2').textContent='Nah, penjualnya ramah.';$('#tips2').textContent='Jawabanmu santun.';
+  $('#opsi').replaceChildren(el('button','Lanjut',()=>{ke++;babakBaru()},'utama'))})))}
+function mode(j){$('#jual').hidden=!j;$('#beli').hidden=j;$('#mJual').setAttribute('aria-pressed',j);$('#mBeli').setAttribute('aria-pressed',!j)}
+$('#mBeli').onclick=()=>mode(false);$('#mJual').onclick=()=>mode(true);
+
+/* pendapat */
+let sikap='';
+$$('.sikap').forEach(b=>b.onclick=()=>{sikap=b.textContent;$$('.sikap').forEach(x=>x.setAttribute('aria-pressed',x===b));simpan()});
+function cekOpini(){const t=$('#opini').value.toLowerCase(),kurang=['sebab','meskipun','namun'].filter(k=>!new RegExp('\\b'+k+'\\b').test(t));
+ const n=t.trim()?t.trim().split(/\s+/).length:0;
+ $('#cek').textContent=`${n} kata. `+(kurang.length?'Belum dipakai: '+kurang.join(', ')+'.':'Ketiga kata hubung sudah dipakai.');$('#cek').className=kurang.length?'no':'ok'}
+
+/* hasil dan simpan */
+const isian=['nama','negara','opini','tanggap','r1','r2'];
+function simpan(){try{localStorage.setItem('pasar',JSON.stringify({sikap,...Object.fromEntries(isian.map(i=>[i,$('#'+i).value]))}))}catch(e){}}
+isian.forEach(i=>$('#'+i).addEventListener('input',()=>{simpan();if(i==='opini')cekOpini();if(i==='r1'||i==='r2')rekap()}));
+function rekap(){const v=i=>$('#'+i).value.trim()||'(belum diisi)';
+ const belanja=Object.entries(beliList).map(([i,h])=>`${toko[i].barang} ${rp(h)}`).join('; ')||'belum ada';
+ $('#rekap').textContent=`Nama: ${v('nama')}
+Negara: ${v('negara')}
+Kuis kosakata (percobaan pertama): ${Object.values(skorKuis).filter(Boolean).length}/${soal.length}
+Belanja: ${belanja}
+Sisa uang: ${rp(uang)}
+Ucapan kurang santun: ${salahSantun} kali
+Sikap: ${sikap||'(belum dipilih)'}
+Pendapat: ${v('opini')}
+Tanggapan: ${v('tanggap')}
+Ungkapan berguna: ${v('r1')}
+Menawar di negara saya: ${v('r2')}`}
+$('#salin').onclick=()=>{const gagal=()=>{const r=document.createRange();r.selectNodeContents($('#rekap'));getSelection().removeAllRanges();getSelection().addRange(r);$('#info').textContent='Teks sudah dipilih. Salin secara manual.'};
+ try{navigator.clipboard.writeText($('#rekap').textContent).then(()=>$('#info').textContent='Rekap tersalin.',gagal)}catch(e){gagal()}};
+try{const d=JSON.parse(localStorage.getItem('pasar')||'{}');isian.forEach(i=>$('#'+i).value=d[i]||'');sikap=d.sikap||'';$$('.sikap').forEach(x=>x.setAttribute('aria-pressed',x.textContent===sikap))}catch(e){}
+cekOpini();mulai(0);babakBaru();buka(0);
+</script>
+</body>
+</html>
